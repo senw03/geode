@@ -76,3 +76,9 @@ Claude 아티팩트는 해시 주소(`#course-slug`, 공유는 `#shared-slug`)�
 - 서버 CSP는 `dist/site/runtime.json`을 보고 구글 도메인을 자동 허용.
 - 실제 구글 API 동작은 이 저장소 테스트에서 검증하지 않았다(테스트는 `tests/google-maps-stub.js` 스텁으로 연결만 확인).
 - Claude 아티팩트 배포본에서는 외부 스크립트가 막혀 구글 지도를 쓸 수 없다.
+
+## Render 배포
+
+- `render.yaml`(Blueprint): 무료 플랜, 싱가포르 지역, `npm ci && node build.mjs` → `node server/server.mjs`.
+- 공유 링크 기준 주소는 `SITE_URL`이 비어 있으면 Render가 주는 `RENDER_EXTERNAL_URL`(onrender.com 주소)을 자동으로 쓴다.
+- 무료 플랜: 15분 무접속 시 잠들고 다음 접속에 1분 안팎 걸림. 디스크가 재시작·잠들 때 지워져 `var/events.ndjson` 이벤트 기록은 보관되지 않음(영구 보관하려면 DB 연결 필요).
