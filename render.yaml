@@ -1,0 +1,28 @@
+# Render Blueprint — 걷고 뭐 먹지?
+# 무료 플랜: 15분 동안 접속이 없으면 잠들고, 다음 접속 때 깨어나는 데 1분 안팎 걸린다.
+# 무료 플랜 디스크는 재시작·재배포·잠들 때 지워지므로 var/events.ndjson(이벤트 기록)은 영구 보관되지 않는다.
+services:
+  - type: web
+    name: geotgo
+    runtime: node
+    plan: free
+    region: singapore            # 한국에서 가장 가까운 지역. 생성 후 바꿀 수 없음
+    buildCommand: npm ci && node build.mjs
+    startCommand: node server/server.mjs
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # 공유 링크·링크 미리보기 기준 주소. 비워 두면 Render가 주는 onrender.com 주소(RENDER_EXTERNAL_URL)를 쓴다.
+      # 구입한 도메인을 연결했다면 https://내도메인 으로 바꾼다.
+      - key: SITE_URL
+        sync: false
+      # 잇플 정식 연동: 허용 범위·권한 확인 후에만 true 로
+      - key: EATPL_ENABLED
+        value: "false"
+      - key: KSKILL_PROXY_BASE_URL
+        sync: false
+      # 구글 지도(선택). 비워 두면 OpenStreetMap(Leaflet)
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false

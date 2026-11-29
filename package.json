@@ -1,0 +1,8 @@
+{
+  "name": "geotgo-meokji",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "start": "node server/server.mjs", "test": "python3 tests/e2e.py" },
+  "dependencies": { "leaflet": "1.9.4" },
+  "engines": { "node": ">=18" }
+}
